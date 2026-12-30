@@ -1,0 +1,43 @@
+{
+  "name": "poker-study-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Poker study curriculum and cloud-synced study tracker (MERN)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch server/src/index.js",
+    "dev:memory": "node server/scripts/dev-memory.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "node server/src/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dompurify": "^3.5.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "marked": "^18.4.5",
+    "mongoose": "^9.14.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "mongodb-memory-server": "^12.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
